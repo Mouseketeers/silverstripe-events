@@ -1,0 +1,23 @@
+{
+  "name": "mouseketeers/events",
+  "description": "Simple event module for silverstripe",
+  "keywords": ["silverstripe", "events"],
+  "license": "BSD-3-Clause",
+  "authors": [
+    {"name": "Henrik Olsen","email": "henrik@mouseketeers.dk"}
+  ],
+  "type": "silverstripe-vendormodule",
+  "require": {
+    "silverstripe/cms": "^4.0",
+    "silverstripe/framework": "^4.0",
+    "silverstripe/lumberjack": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+        "mouseketeers\\events\\": "src/"
+    }
+  },
+  "extra": {
+    "installer-name": "events"
+  }
+}

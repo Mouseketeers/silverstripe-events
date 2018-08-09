@@ -1,0 +1,8 @@
+---
+name: 'events'
+---
+Mouseketeers\Events\EventSection:
+  extensions:
+    - SilverStripe\Lumberjack\Model\Lumberjack
+Mouseketeers\Events\EventPage:
+  show_in_sitetree: false
