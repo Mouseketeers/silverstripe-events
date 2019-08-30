@@ -1,9 +1,9 @@
 <?php
 
-
 namespace Mouseketeers\Events;
 
 use Page;
+use SilverStripe\CMS\Model\SiteTree;
 
 class EventSection extends Page {
     private static $table_name = 'EventSection';
@@ -13,5 +13,7 @@ class EventSection extends Page {
     public function getLumberjackTitle() {
         return _t(__CLASS__ . '.LumberjackTitle', 'Events');
     }
-// $this->extend('updateGetBlogPosts', $blogPosts);
+	public function getLumberjackPagesForGridfield() {
+		return EventPage::get()->filter(['ParentID' => $this->owner->ID])->sort('Created DESC');
+	}
 }

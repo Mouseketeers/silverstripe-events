@@ -8,6 +8,11 @@ use SilverStripe\Forms\DatetimeField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Assets\Image;
 use SilverStripe\AssetAdmin\Forms\UploadField;
+use SilverStripe\Forms\DropdownField;
+use SilverStripe\Forms\ReadonlyTransformation;
+
+use SilverStripe\Forms\GridField\GridField;
+use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
 
 class EventPage extends Page {
 	
@@ -16,39 +21,35 @@ class EventPage extends Page {
 	private static $allowed_children = false;
 
 	private static $db = [
-		'FromDate' => 'Datetime',
-		'ToDate' => 'Datetime',
-		'Location' => 'Varchar(255)',
+		'Location' => 'Varchar(255)'
 	];
 	private static $has_one = [
-		'Image' => Image::class,
+		'Image' => Image::class
+	];
+	private static $has_many = [
+		'EventOccasions' => EventOccasion::class
 	];
 	private static $owns = [
 		'Image'
 	];
-	private static $default_sort = 'FromDate ASC';
-
-    private static $summary_fields = [
-        'Title', 'FromDate', 'ToDate'
+	private static $casting = [
+        "EventImage" => 'Image',
     ];
-	
-	public function populateDefaults() {
-		$this->FromDate = date("Y-m-d");
-		$this->ToDate = date("Y-m-d");
-		parent::populateDefaults();
-	}
 	public function getCMSFields() {
 		$fields = parent::getCMSFields();
 		$fields->addFieldsToTab(
 			'Root.Main',
 			[
-				DatetimeField::create('FromDate', 'From'),
-				DatetimeField::create('ToDate', 'To'),
 				TextField::create('Location'),
-				UploadField::create('Image')
-					->setFolderName('Events')
+				UploadField::create('Image')->setFolderName('Events')
 			]
 		);
+		$fields->addFieldToTab('Root.Occasions', GridField::create(
+            'EventOccasions',
+            'Event Occasions',
+            $this->EventOccasions(),
+            GridFieldConfig_RecordEditor::create()
+        ));
 		return $fields;
 	}
 }
