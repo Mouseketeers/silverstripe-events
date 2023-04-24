@@ -21,7 +21,9 @@ class EventPage extends Page {
 	private static $allowed_children = false;
 
 	private static $db = [
-		'Location' => 'Varchar(255)'
+		'Location' => 'Varchar(255)',
+		'LinkToTickets' => 'Varchar(255)',
+		'LinkToTicketsLabel' => 'Varchar(255)'
 	];
 	private static $has_one = [
 		'Image' => Image::class
@@ -41,6 +43,8 @@ class EventPage extends Page {
 			'Root.Main',
 			[
 				TextField::create('Location'),
+				TextField::create('LinkToTickets'),
+				TextField::create('LinkToTicketsLabel'),
 				UploadField::create('Image')->setFolderName('Events')
 			]
 		);
