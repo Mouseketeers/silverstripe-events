@@ -15,6 +15,7 @@ class EventOccasion extends DataObject {
 		'Date' => 'Date',
 		'StartTime' => 'Time',
 		'EndTime' => 'Time',
+		'NoEndTime' => 'Boolean',
 		'Subtitle' => 'Varchar(255)',
 		'Canceled' => 'Boolean'
 	];
@@ -40,6 +41,7 @@ class EventOccasion extends DataObject {
 			DateField::create('Date'),
 			TimeField::create('StartTime', 'From (optional)', null),
 			TimeField::create('EndTime', 'To (optional)', null),
+			CheckboxField::create('NoEndTime'),
 			TextField::create('Subtitle', 'Subtitle (optional)')
 				->setRightTitle('Add a subtitle suchs as "day one" / "day two" to the main title'),
 			CheckboxField::create('Canceled') 
