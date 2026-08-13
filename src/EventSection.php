@@ -14,6 +14,6 @@ class EventSection extends Page {
         return _t(__CLASS__ . '.LumberjackTitle', 'Events');
     }
 	public function getLumberjackPagesForGridfield() {
-		return EventPage::get()->filter(['ParentID' => $this->owner->ID])->sort('Created DESC');
+		return EventPage::get()->filter(['ParentID' => $this->owner->ID])->sort('LastEdited DESC');
 	}
 }

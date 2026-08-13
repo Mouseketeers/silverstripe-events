@@ -3,14 +3,9 @@
 namespace Mouseketeers\Events;
 
 use Page;
-use SilverStripe\CMS\Model\SiteTree;
-use SilverStripe\Forms\DatetimeField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Assets\Image;
 use SilverStripe\AssetAdmin\Forms\UploadField;
-use SilverStripe\Forms\DropdownField;
-use SilverStripe\Forms\ReadonlyTransformation;
-
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldConfig_RecordEditor;
 
@@ -51,7 +46,7 @@ class EventPage extends Page {
 		$fields->addFieldToTab('Root.Occasions', GridField::create(
             'EventOccasions',
             'Event Occasions',
-            $this->EventOccasions(),
+            $this->EventOccasions()->sort('Date DESC'),
             GridFieldConfig_RecordEditor::create()
         ));
 		return $fields;
